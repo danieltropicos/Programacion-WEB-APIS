@@ -25,6 +25,15 @@ CREATE TABLE productos (
   INDEX idx_productos_categoria (categoria)
 ) ENGINE=InnoDB;
 
+CREATE TABLE usuarios (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  email VARCHAR(100) NOT NULL UNIQUE,
+  password VARCHAR(100) NOT NULL,
+  rol VARCHAR(20) NOT NULL DEFAULT "usuario"
+);
+INSERT INTO usuarios (email, password, rol) VALUES
+  ('admin@tienda.com', '$2b$10$R83nY.PSb9.BAOZUoaUAEOS6Hx78gr4gjXUmklsm4E0kEecf.hXNG', 'admin'),
+  ('user@tienda.com',  '$2b$10$rFkpFkne9pXRri15u5GbvegHUuEWXlae0sqHD8nG/o/w/jY0eYXXS', 'usuario');
 INSERT INTO productos (nombre, descripcion, categoria, precio, stock) VALUES
   ('Audífonos Bluetooth', 'Audífonos inalámbricos con cancelación de ruido', 'Electrónica', 189900.00, 50),
   ('Cargador USB-C 30W', 'Cargador rápido compacto', 'Electrónica', 59900.00, 120),
